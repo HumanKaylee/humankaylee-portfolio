@@ -115,6 +115,14 @@ jobs:
       - name: Run local Lighthouse check
         run: pnpm lighthouse:local
 
+      - name: Upload Playwright results on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
   wasm-build:
     name: WASM build (blackscholes)
     runs-on: ubuntu-latest

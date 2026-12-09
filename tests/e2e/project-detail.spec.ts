@@ -7,7 +7,7 @@ const workDetails = [
 		slug: "cryo-flow-sim",
 		title: "Cryogenic Flow Simulation",
 		marker: /29,500 entities/i,
-		galleryItems: 10,
+		galleryItems: 13,
 	},
 	{
 		slug: "conformal-cooling-channel-generation",

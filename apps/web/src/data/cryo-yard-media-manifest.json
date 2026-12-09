@@ -1,0 +1,111 @@
+{
+	"contract": "cryosim.yard_media.v1",
+	"created": "2026-12-09",
+	"source_repository": "HumanKaylee/cryo-flow-sim-showcase",
+	"source_revision": "2059eeb021fd0702198925a7e4e7240ca29b0ea7",
+	"yard_manifest_sha256": "7dfabe2c505018397f25c7f6c5ef789b49a891f6e23d7615d270736e7b814f9d",
+	"scenario": "Y10.1 whole-yard flythrough (2250 frames, 30 fps, 1920x1080 Cycles source) and the accepted nitrogen-area film (900 frames)",
+	"owner_acceptance": {
+		"nitrogen_area_film": "2026-12-07",
+		"whole_yard_flythrough": "2026-12-09"
+	},
+	"poster_frame": 423,
+	"budget": {
+		"new_media_bytes_max": 6000000,
+		"poster_bytes_max": 150000,
+		"loop_bytes_max": 2097152
+	},
+	"limits": "Static geometry, not driven by process state. Synthetic illustration, not a plant design. Qualitative visualization only; simulation-only, with no live-equipment writes.",
+	"items": [
+		{
+			"file": "lin-area-film-1280.mp4",
+			"bytes": 1128861,
+			"sha256": "8cdcbe78645a81702e4a19a0f930c9e685e67996ffd9571b368880eef6f7d543",
+			"width": 1280,
+			"height": 720,
+			"capture_class": "Qualitative visual: Blender render of the static repository-authored nitrogen-area geometry",
+			"label": "Nitrogen-area film, 30 s"
+		},
+		{
+			"file": "lin-area-film-poster-1280.webp",
+			"bytes": 87656,
+			"sha256": "b93ff45392988008ce29d250708d1af0ebe9d68a099de66a107323919a6bf2e0",
+			"width": 1280,
+			"height": 720,
+			"capture_class": "Qualitative visual: Blender render of the static repository-authored nitrogen-area geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "lin-area-film-poster-640.webp",
+			"bytes": 31364,
+			"sha256": "bb886047ffbfd113bf397e48cc02f8d2383c9cb4ff9ed448f09efb39508f72bc",
+			"width": 640,
+			"height": 360,
+			"capture_class": "Qualitative visual: Blender render of the static repository-authored nitrogen-area geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "yard-flythrough-1280.mp4",
+			"bytes": 2713523,
+			"sha256": "825826daaaa7ef29394ca2ab6f7e9bb1056e4895a7b6f73378afcec87a1571b2",
+			"width": 1280,
+			"height": 720,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Whole-yard flythrough, 75 s, captions burned in"
+		},
+		{
+			"file": "yard-flythrough-poster-1280.webp",
+			"bytes": 61796,
+			"sha256": "065befd197772b14f44b369940ce34a91e7562943001f5f35a89297524ab7651",
+			"width": 1280,
+			"height": 720,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "yard-flythrough-poster-1440.webp",
+			"bytes": 74490,
+			"sha256": "30bb441ab06bc53e41b7b9d34564e41a16b390dfd0e1bf2186f8784d7635b52b",
+			"width": 1440,
+			"height": 810,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "yard-flythrough-poster-640.webp",
+			"bytes": 20176,
+			"sha256": "cf37f0d857162c6f371a444e939156efaf1b89112208da80fbfbfeff7d8e16b1",
+			"width": 640,
+			"height": 360,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "yard-flythrough-poster-960.webp",
+			"bytes": 39426,
+			"sha256": "fc4c99fa246495f2e645d1e675a0eb4c1be1081539772c83ce19c3514d06be18",
+			"width": 960,
+			"height": 540,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Poster still"
+		},
+		{
+			"file": "yard-loop-960.mp4",
+			"bytes": 645295,
+			"sha256": "3d46d11b19fe483c5b0aa5e28088874aa18a835e27782500f34344edaada66b4",
+			"width": 960,
+			"height": 540,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Hero loop, 10 s, frames 121-420 of the uncaptioned flythrough"
+		},
+		{
+			"file": "yard-loop-960.webp",
+			"bytes": 27422,
+			"sha256": "8e0253cac5c479a4889d476ca2f33956770de7029b1a42c41ea02fb91c53f8c3",
+			"width": 960,
+			"height": 540,
+			"capture_class": "Qualitative visual: Blender Cycles render of static repository-authored yard geometry",
+			"label": "Poster still"
+		}
+	]
+}

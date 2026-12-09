@@ -39,11 +39,11 @@ async function expectFirstViewportStory(
 	await expect(workAction).toHaveAttribute("href", "/work/");
 	await expect(heroVideo).toHaveAttribute(
 		"aria-label",
-		/Cryogenic flow dashboard showing coordinated valve travel/i,
+		/Ten-second aerial pass over the cryogenic storage yard/i,
 	);
 	await expect(heroVideo).toHaveAttribute(
 		"poster",
-		"/media/cryo-flow-sim-loop-960.webp",
+		"/media/cryo-flow-sim-yard/yard-loop-960.webp",
 	);
 	await expect(heroVideo).toBeVisible();
 
@@ -120,6 +120,7 @@ test("Signal / Proof homepage leads with two flagships, five supporting studies,
 		'.evidence-strip[aria-label="Verified Cryogenic Flow evidence"]',
 	);
 	await expect(cryoEvidence.locator("dt")).toHaveText([
+		"Rendered yard",
 		"System scale",
 		"Real-time runtime",
 		"Deterministic replay",
@@ -127,6 +128,7 @@ test("Signal / Proof homepage leads with two flagships, five supporting studies,
 		"Unreal camera latency",
 	]);
 	await expect(cryoEvidence.locator("strong")).toHaveText([
+		"5 areas",
 		"29,500 entities",
 		"30 Hz",
 		"1,800 frames",
