@@ -239,15 +239,14 @@ evidenceMedia:
     alt: "Wide view of the whole synthetic liquid-oxygen yard from a raised inspection camera: the tank, transfer line, vaporizer bank, bollards, signage and fence, with the vapour cloud from the seam leak spreading across the pad."
     caption: "The whole yard from the raised inspection camera while the seam leak is active (Unreal Engine 5.8.2, 1920 by 1080): tank, flanged transfer line, globe valve, ambient vaporizer bank, bollards, hazard sign and fence, all repository-authored, with the vapour cloud rolling away from the flange and along the pad. Why it matters: the fixed CCTV camera is one anchor's view; this frame shows the same cue in the context of the equipment around it, which is how an operator would judge where a cloud is heading. It illustrates where and when, never how much. These stills use Unreal(R) Engine. Unreal(R) is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal(R) Engine, Copyright 1998-2026, Epic Games, Inc. All rights reserved. Qualitative visualization only: a symbolic cue at a synthetic seam anchor, not a concentration, release-rate, dispersion or hazard-distance analysis. Simulation-only; no live-equipment writes."
 publicationStatus: "publish"
-redactionStatus: "reviewed"
+redactionStatus: "approved"
 redactionReview:
   guidePath: "docs/CONTENT_REDACTION_GUIDE.md"
   reviewer: "operator"
   reviewedOn: "2026-12-09"
   checklistStatus: "complete"
-  openItems:
-    - "Owner final confirmation of the December 2026 yard refresh text and media (hero, flythrough, nitrogen-area film, lede, outcome, limits, lesson and social image) before merge."
-  notes: "December 9 yard refresh: the hero and two new evidence videos are Blender Cycles renders of repository-authored synthetic equipment. The film scene's 369 images are all packed and repository-generated (baked kit maps, nameplates, procedural dirt) under a procedural sky; no Unreal frames and no third-party imagery beyond CC0. Agent inspection found no private paths, hostnames or account identifiers in the new media, captions or manifest. The owner accepted the nitrogen-area film on 2026-12-07 and the 75-second flythrough on 2026-12-09; final page approval is still open. Earlier review: The September 20 extension uses repository-authored synthetic equipment, real local-service browser captures and explicitly labeled native replay. Agent inspection found no private paths, hostnames, account identifiers or proprietary employer implementation in visible media or captions. Pure-fluid, saturation-domain, methane-surrogate and qualitative-effect limits are explicit. The current provider preview was inspected on desktop and mobile with both new videos playing."
+  openItems: []
+  notes: "December 9 yard refresh: the hero and two new evidence videos are Blender Cycles renders of repository-authored synthetic equipment. The film scene's 369 images are all packed and repository-generated (baked kit maps, nameplates, procedural dirt) under a procedural sky; no Unreal frames and no third-party imagery beyond CC0. Agent inspection found no private paths, hostnames or account identifiers in the new media, captions or manifest. The owner accepted the nitrogen-area film on 2026-12-07 and the 75-second flythrough on 2026-12-09; the owner gave final confirmation of the page text and media on 2026-12-09. Earlier review: The September 20 extension uses repository-authored synthetic equipment, real local-service browser captures and explicitly labeled native replay. Agent inspection found no private paths, hostnames, account identifiers or proprietary employer implementation in visible media or captions. Pure-fluid, saturation-domain, methane-surrogate and qualitative-effect limits are explicit. The current provider preview was inspected on desktop and mobile with both new videos playing."
   checklist:
     secretsRemoved: "yes"
     hostnamesAndAccessPathsGeneralized: "yes"
@@ -260,19 +259,19 @@ redactionReview:
 approvalEvidence:
   humanSignoff:
     reviewer: "Joe Poznanski"
-    signedOffOn: "2026-09-20"
+    signedOffOn: "2026-12-09"
     decision: "approved"
-    notes: "Joe requested implementation, tests and visual inspection, and instructed: \"Once again, post it to my personal site on the existing project and flesh it out even more.\" This records publication authorization, not a claim that Joe personally inspected the preview."
+    notes: "After reviewing the draft (PR #90 description and rendered screenshots of the case-study top, the new flythrough figure and the home page), Joe answered \"Confirmed, finish it\" to the question of whether the refresh text and media were final. Earlier, on 2026-12-09, he chose poster frame 423 and the opening wide pass for the loop, and accepted the 75-second flythrough after watching it. He accepted the nitrogen-area film on 2026-12-07. Publication remains his merge. The September 2026 sign-off for the process-page extension is superseded by this one for the page as a whole."
   artifactInspection:
-    source: "CryoSim implementation d902edc4cae9cb9ad4ca62f00bb11c5f7cfd1ad8; independently inspected browser capture, Blender replay and native Unreal scene; process media manifest v1"
-    inspectedOn: "2026-09-20"
+    source: "CryoSim cryo-flow-sim-showcase 2059eeb021fd0702198925a7e4e7240ca29b0ea7 (yard manifest 7dfabe2c505018397f25c7f6c5ef789b49a891f6e23d7615d270736e7b814f9d); film-02 encode outcome passed (2250 frames, 30 fps, 1920 by 1080); yard media manifest v1"
+    inspectedOn: "2026-12-09"
     result: "passed"
-    notes: "All 12 new served media files are hashed. H.264 dimensions and durations were checked; native and browser frames were visually inspected. The portfolio lint, type, 76 unit and 172 passing node-contract checks, build and bundle budget passed; 84 focused browser checks covered media play/seek, manifests, no-JavaScript, reduced motion, mobile overflow and accessibility. Rust workspace checks passed 809 tests with eight existing optional instruments ignored. Historical scale and camera measurements are retained with their original scope."
+    notes: "All 10 new served media files (4,830,009 bytes, within the 6,000,000-byte budget; every poster at most 150 KB) are hashed in cryo-yard-media-manifest.json. H.264 High yuv420p dimensions and durations were checked with ffprobe; flythrough and loop frames were visually inspected, including caption legibility after compression. The film scene's 369 images are all packed and repository-generated under a procedural sky, so no third-party imagery beyond CC0 is present. Lint, typecheck, 76 unit and 174 node-contract checks, build, cargo test, clippy, fmt and cargo audit pass; the focused Playwright suites for the yard refresh, Work routes, project detail, motion loop, home page and no-WebGL pass on the built preview."
   productionOrPreviewEvidence:
-    source: "Cloudflare Pages preview https://c75d3733.humankaylee-portfolio.pages.dev; source 5148e23bd4536ffd9de0994b3997b20e41b77792 (the follow-up adds inspection metadata and Linux screenshot baselines only; rendered output identical)"
-    capturedOn: "2026-09-20"
+    source: "Local astro preview of the built branch cryo-yard-case-study at f082bb4f11f6; no provider preview is deployed for pull requests (Cloudflare Pages deploys from main)"
+    capturedOn: "2026-12-09"
     result: "passed"
-    notes: "The page returned HTTP 200; desktop and 390-pixel mobile inspection found no overflow or browser errors, and both new videos played. All 12 new media files matched their manifest SHA-256. Preview byte-range requests returned 200 for both new and retained media, so preview seeking is not claimed: the strict range/seek check remains a production release check. The existing custom-domain video returned 206. Local browser seek/resume tests and all Lighthouse thresholds passed; CryoSim scored 91 performance and 100 accessibility, best practices and SEO."
+    notes: "The case-study and home routes returned 200 on the local preview; desktop screenshots were inspected and both new videos played and seeked in Chromium. Provider-hosted byte-range (206) seeking and production Lighthouse are not claimed here: they remain release checks after the owner merges and Cloudflare Pages deploys main."
 seo:
   title: "Cryogenic Flow Simulation | Joe Poznanski"
   description: "A rendered five-area cryogenic storage yard on a Rust simulation: concurrent nitrogen, argon and methane process pages, mass and energy accounting, and retained scale evidence."
