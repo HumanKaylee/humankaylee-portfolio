@@ -416,12 +416,17 @@ test.describe("Work routes @work", () => {
 	}) => {
 		const requestedMedia: string[] = [];
 		page.on("request", (request) => {
-			if (request.url().includes("/media/cryo-flow-sim-stage1-")) {
+			if (
+				request
+					.url()
+					.includes("/media/cryo-flow-sim-yard/yard-flythrough-poster-")
+			) {
 				requestedMedia.push(new URL(request.url()).pathname);
 			}
 		});
-		await page.route("**/media/cryo-flow-sim-stage1.mp4", (route) =>
-			route.abort("failed"),
+		await page.route(
+			"**/media/cryo-flow-sim-yard/yard-flythrough-1280.mp4",
+			(route) => route.abort("failed"),
 		);
 		await page.goto("/work/cryo-flow-sim/");
 		await expect(page.locator("main")).toContainText(/SVG\/HTML\/CSS/i);
@@ -439,14 +444,16 @@ test.describe("Work routes @work", () => {
 		await expect(video).toHaveAttribute("preload", "none");
 		await expect(video).toHaveAttribute(
 			"poster",
-			"/media/cryo-flow-sim-stage1-640.webp",
+			"/media/cryo-flow-sim-yard/yard-flythrough-poster-640.webp",
 		);
-		expect(requestedMedia).toContain("/media/cryo-flow-sim-stage1-640.webp");
+		expect(requestedMedia).toContain(
+			"/media/cryo-flow-sim-yard/yard-flythrough-poster-640.webp",
+		);
 		expect(requestedMedia).not.toContain(
 			"/media/cryo-flow-sim-stage1-poster.png",
 		);
 		await expect(frame.locator("figcaption")).toHaveText(
-			"Deterministic Stage 1 capture at 1920 by 1080.",
+			"Whole-yard flythrough, 75 seconds, rendered in Blender Cycles. Static geometry from the project's generated manifest; qualitative visualization, not a plant design.",
 		);
 		const externalFallback = frame.getByRole("link", {
 			name: "Open the project video",
@@ -454,7 +461,7 @@ test.describe("Work routes @work", () => {
 		await expect(externalFallback).toBeVisible();
 		await expect(externalFallback).toHaveAttribute(
 			"href",
-			"/media/cryo-flow-sim-stage1.mp4",
+			"/media/cryo-flow-sim-yard/yard-flythrough-1280.mp4",
 		);
 		await expect(video.getByRole("link")).toHaveCount(0);
 	});
@@ -468,6 +475,7 @@ test.describe("Work routes @work", () => {
 			'.evidence-strip[aria-label="Cryogenic Flow Simulation verified evidence"]',
 		);
 		await expect(evidence.locator("dt")).toHaveText([
+			"Rendered yard",
 			"System scale",
 			"Real-time runtime",
 			"Deterministic replay",
@@ -475,6 +483,7 @@ test.describe("Work routes @work", () => {
 			"Unreal camera latency",
 		]);
 		await expect(evidence.locator("strong")).toHaveText([
+			"5 areas",
 			"29,500 entities",
 			"30 Hz",
 			"1,800 frames",
@@ -517,15 +526,40 @@ test.describe("Work routes @work", () => {
 
 		const gallery = page.locator("[data-case-study-media-gallery]");
 		const items = gallery.locator("figure");
-		await expect(items).toHaveCount(10);
+		await expect(items).toHaveCount(13);
 
 		const videos = items.locator("video");
-		await expect(videos).toHaveCount(5);
-		// Four current process entries precede the retained scale proofs.
+		await expect(videos).toHaveCount(8);
+		// The yard flythrough, nitrogen-area film and former Stage 1 hero lead,
+		// then four current process entries precede the retained scale proofs.
 		// The earlier seam-vapour clip keeps its relative place between stills.
 		const expectedVideos = [
 			{
-				figure: 4,
+				figure: 0,
+				src: "/media/cryo-flow-sim-yard/yard-flythrough-1280.mp4",
+				poster: "/media/cryo-flow-sim-yard/yard-flythrough-poster-1280.webp",
+				width: "1280",
+				height: "720",
+				alt: "Seventy-five-second aerial flythrough from the gate across five fenced storage areas: oxygen, nitrogen, argon, methane with horizontal tanks in a dike, and hydrogen, ending on a high wide view.",
+			},
+			{
+				figure: 1,
+				src: "/media/cryo-flow-sim-yard/lin-area-film-1280.mp4",
+				poster: "/media/cryo-flow-sim-yard/lin-area-film-poster-1280.webp",
+				width: "1280",
+				height: "720",
+				alt: "Thirty-second camera move through the liquid-nitrogen storage area: vertical tanks, transfer headers on pipe supports and two finned ambient vaporizer banks on raised pads.",
+			},
+			{
+				figure: 2,
+				src: "/media/cryo-flow-sim-stage1.mp4",
+				poster: "/media/cryo-flow-sim-stage1-1440.webp",
+				width: "1920",
+				height: "1080",
+				alt: "Cryogenic flow simulation dashboard during a verified valve-transition scenario.",
+			},
+			{
+				figure: 7,
 				src: "/media/cryo-flow-sim-scale/cryo-scale-deterministic-960.mp4",
 				poster: "/media/cryo-flow-sim-scale/cryo-scale-deterministic-960.webp",
 				width: "960",
@@ -533,7 +567,7 @@ test.describe("Work routes @work", () => {
 				alt: "Deterministic Cryogenic flow simulation showing spatial valve-command waves and actual tank, pipe, and sensor response across 29,500 generated entities.",
 			},
 			{
-				figure: 5,
+				figure: 8,
 				src: "/media/cryo-flow-sim-scale/cryo-scale-realtime-960.mp4",
 				poster: "/media/cryo-flow-sim-scale/cryo-scale-realtime-960.webp",
 				width: "960",
@@ -541,7 +575,7 @@ test.describe("Work routes @work", () => {
 				alt: "Live Cryogenic flow simulator runtime moving from a normal 30 Hz window through deliberate stress and back to a 30 Hz recovery window.",
 			},
 			{
-				figure: 8,
+				figure: 11,
 				src: "/media/cryo-flow-sim-m10/cryo-seam-vapour-leak-big.mp4",
 				poster:
 					"/media/cryo-flow-sim-m10/cryo-seam-vapour-leak-big-poster-960.webp",
@@ -571,12 +605,20 @@ test.describe("Work routes @work", () => {
 			"Live 60-second runtime proof: normal 30 Hz, deliberate stress degradation, then recovery to 30 Hz with zero dropped ticks in the recovery window.",
 		];
 		for (const [index, caption] of scaleCaptions.entries()) {
-			await expect(items.locator("figcaption").nth(index + 4)).toHaveText(
+			await expect(items.locator("figcaption").nth(index + 7)).toHaveText(
 				caption,
 			);
 		}
-		await expect(items.locator("figcaption")).toHaveCount(10);
-		for (const index of [6, 7, 8, 9]) {
+		await expect(items.locator("figcaption")).toHaveCount(13);
+		for (const index of [0, 1]) {
+			await expect(items.locator("figcaption").nth(index)).toContainText(
+				"no live-equipment writes",
+			);
+		}
+		await expect(items.locator("figcaption").nth(0)).toContainText(
+			"Qualitative visualization only",
+		);
+		for (const index of [9, 10, 11, 12]) {
 			await expect(items.locator("figcaption").nth(index)).toContainText(
 				"Qualitative visualization only",
 			);
@@ -587,30 +629,30 @@ test.describe("Work routes @work", () => {
 		// The photoreal family replaced the placeholder cue: no figure may still
 		// describe the translucent sphere, and the stills are the 2026-09-11 family.
 		await expect(gallery).not.toContainText(/translucent sphere/i);
-		for (const index of [6, 7, 9]) {
+		for (const index of [9, 10, 12]) {
 			await expect(items.nth(index)).toHaveAttribute(
 				"data-evidence-media-kind",
 				"image",
 			);
 		}
-		await expect(items.nth(6).locator("img")).toHaveAttribute(
+		await expect(items.nth(9).locator("img")).toHaveAttribute(
 			"src",
 			"/media/cryo-flow-sim-m10/cryo-field-scene-1920.webp",
 		);
-		await expect(items.nth(7).locator("img")).toHaveAttribute(
+		await expect(items.nth(10).locator("img")).toHaveAttribute(
 			"src",
 			"/media/cryo-flow-sim-m10/cryo-cue-none-1280.webp",
 		);
-		await expect(items.nth(9).locator("img")).toHaveAttribute(
+		await expect(items.nth(12).locator("img")).toHaveAttribute(
 			"src",
 			"/media/cryo-flow-sim-m10/cryo-yard-wide-leak-1920.webp",
 		);
 		// The cue-cleared still was visually identical to cue none; the wide yard
-		// view with the cloud replaced it, so retained figures 7 and 9 must differ.
-		expect(await items.nth(7).locator("img").getAttribute("src")).not.toBe(
-			await items.nth(9).locator("img").getAttribute("src"),
+		// view with the cloud replaced it, so retained figures 10 and 12 must differ.
+		expect(await items.nth(10).locator("img").getAttribute("src")).not.toBe(
+			await items.nth(12).locator("img").getAttribute("src"),
 		);
-		await expect(items.nth(4)).not.toContainText(/live|real-time/i);
+		await expect(items.nth(7)).not.toContainText(/live|real-time/i);
 		for (const expectedVideo of expectedVideos) {
 			const fallback = items.nth(expectedVideo.figure).getByRole("link", {
 				name: "Open the evidence video",
@@ -630,7 +672,7 @@ test.describe("Work routes @work", () => {
 			await page.setViewportSize(viewport);
 			await page.goto("/work/cryo-flow-sim/");
 			const gallery = page.locator("[data-case-study-media-gallery]");
-			await expect(gallery.locator("figure")).toHaveCount(10);
+			await expect(gallery.locator("figure")).toHaveCount(13);
 			expect(
 				await page.evaluate(
 					() => document.documentElement.scrollWidth - window.innerWidth,
@@ -827,7 +869,7 @@ test.describe("Work routes @work", () => {
 		await expect(page.locator("[data-reading-progress]")).toBeHidden();
 		await expect(
 			page.locator("[data-case-study-media-gallery] video"),
-		).toHaveCount(5);
+		).toHaveCount(8);
 		for (const video of await page
 			.locator("[data-case-study-media-gallery] video")
 			.all()) {
@@ -1036,7 +1078,7 @@ test.describe("Work routes @work @noscript", () => {
 		).toHaveAttribute("preload", "none");
 		await expect(
 			page.locator("[data-case-study-media-gallery] figure"),
-		).toHaveCount(10);
+		).toHaveCount(13);
 		for (const video of await page
 			.locator("[data-case-study-media-gallery] video")
 			.all()) {

@@ -55,7 +55,7 @@ test.describe("Signal / Proof no-WebGL behavior @no-webgl", () => {
 		await expect(page.locator("script[src*='constellation']")).toHaveCount(0);
 		await expect(page.locator("[data-motion-video]").first()).toHaveAttribute(
 			"aria-label",
-			/Cryogenic flow dashboard showing coordinated valve travel/i,
+			/Ten-second aerial pass over the cryogenic storage yard/i,
 		);
 		await expect(page.locator("[data-motion-video]").first()).toBeVisible();
 		await expect(

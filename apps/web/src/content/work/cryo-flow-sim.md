@@ -5,7 +5,7 @@ discipline: "simulation"
 year: 2026
 placement: "flagship"
 featuredOrder: 1
-lede: "Three instrumented process pages share one Rust clock: liquid nitrogen, liquid argon and pure liquid methane. Switch pages while independent inventories keep moving, then trace leaks, boiling pools, frost and flare flameout from process state to the field view."
+lede: "A five-area cryogenic storage yard, from oxygen to hydrogen, laid out from the project's own generated equipment manifest and rendered in Blender, sits on a Rust simulation in which liquid nitrogen, liquid argon and pure liquid methane share one clock. Fly the whole yard, then trace leaks, boiling pools, frost and flare flameout from process state on the instrumented process pages."
 problem: "Control sequences are difficult to rehearse when the real facility is unavailable, incomplete, or too costly to place into every fault and boundary condition. The simulator needed reproducible state transitions across valves, tanks, pipes, and instrumentation without depending on live hardware."
 stakes: "A simulation that hides its assumptions can create false confidence at the exact conditions where engineering errors are most costly: low temperatures, pressure differentials, actuator timing, alarms, and recovery sequences."
 role: "Controls-domain translation informed by Siemens and Rockwell PLC experience, Rust workspace architecture, simulation implementation, capture pipeline, and artifact validation."
@@ -16,7 +16,7 @@ constraints:
   - "The current demonstration is not plant-calibrated, connected to PLC or DCS control logic, safety-authoritative, or an operational digital twin."
   - "Every increment is graded against an exit criterion fixed before the work starts; a milestone that misses a clause is recorded as not verified, never softened to pass."
 architecture:
-  overview: "The new process plant keeps three independent circuits inside the existing Rust simulation actor. Each vessel stores mass, internal energy and volume; a bounded pure-fluid saturation table determines its pressure, temperature and phase inventory. Valve travel, enthalpy transfer, heat ingress, vapor discharge and spill evaporation change that state. A pushed snapshot feeds the browser SVG/HTML/CSS P&IDs and qualitative canvas field view; page selection changes only the view. Blender-authored equipment and a separate Unreal scene provide a native visual presentation of recorded state. The earlier LOX topology, large generated fleet, fault library, controller and Unreal camera retain their own evidence boundaries."
+  overview: "The new process plant keeps three independent circuits inside the existing Rust simulation actor. Each vessel stores mass, internal energy and volume; a bounded pure-fluid saturation table determines its pressure, temperature and phase inventory. Valve travel, enthalpy transfer, heat ingress, vapor discharge and spill evaporation change that state. A pushed snapshot feeds the browser SVG/HTML/CSS P&IDs and qualitative canvas field view; page selection changes only the view. Blender-authored equipment and a separate Unreal scene provide a native visual presentation of recorded state. The earlier LOX topology, large generated fleet, fault library, controller and Unreal camera retain their own evidence boundaries. Separately, a Rust command generates a yard manifest of five storage areas (oxygen, nitrogen, argon, methane and hydrogen) with their tanks, valves, vaporizers, pumps and pipe routes. Committed Blender scripts build each equipment family once and reuse it across areas to render static yard films. The yard is not yet connected to live process state."
   diagramAlt: "One Rust simulation clock advances nitrogen, argon and pure methane circuits; snapshots drive instrumented browser pages and recorded Blender and Unreal field effects."
 decisions:
   - title: "One clock, independent circuits"
@@ -34,9 +34,10 @@ decisions:
     alternatives:
       - "Build a general simulation platform or multi-tenant SaaS before proving paid customer demand."
     tradeoff: "Manual customer translation limits early software scale, but it tests the buyer, inputs, fidelity, acceptance criteria, and delivery economics before making a larger product commitment."
-outcome: "The new circuits run together while the operator changes pages. A nitrogen leak feeds a boiling pool; isolation closes the valve while residual liquid keeps evaporating. Methane pilot loss extinguishes the flare and raises an alarm. Live P&ID footage and an explicitly labeled native replay show those behaviors alongside the project's retained scale and camera evidence."
+outcome: "The new circuits run together while the operator changes pages. A nitrogen leak feeds a boiling pool; isolation closes the valve while residual liquid keeps evaporating. Methane pilot loss extinguishes the flare and raises an alarm. Live P&ID footage and an explicitly labeled native replay show those behaviors alongside the project's retained scale and camera evidence. The nitrogen area of the yard was accepted by the owner on 7 December 2026 from a 30-second 1080p film. The other four areas were built by reusing its equipment kits, with every area pipe route generated from the manifest, and a 75-second 1080p flythrough presents the whole yard."
 lessons:
   - "A dramatic effect needs a physical cause: nitrogen and argon do not burn, a boiling spill can leave liquid after isolation, and frost belongs on cold exposed surfaces or failed insulation. The UI and native scene consume process state; their appearance does not validate consequence physics."
+  - "Verification can crowd out delivery: weeks on one yard area produced mostly records and little committed code until the finish line became a short checklist, and the owner watching a rendered film became the acceptance test."
   - "Deterministic seeds make simulation artifacts auditable in a way that live hardware captures cannot be."
   - "Separating domain logic into a no-I/O core crate forces the physics model to be fully unit-testable before any service or UI code depends on it."
   - "Threshold-based artifact validation is more trustworthy than visual inspection alone, but the thresholds need calibration against known-good runs."
@@ -59,6 +60,9 @@ evidence:
   label: "Process behavior and retained scale proof"
   summary: "Three concurrent process circuits extend the project; the figures below retain the scope of the earlier measured scale, replay and camera runs."
   values:
+    - label: "Rendered yard"
+      value: "5 areas"
+      detail: "Oxygen, nitrogen, argon, methane and hydrogen storage areas laid out from one generated manifest. The owner accepted the nitrogen area first; the other four reuse its equipment kits, and every area pipe route builds from the manifest."
     - label: "System scale"
       value: "29,500 entities"
       detail: "5,000 tanks, 15,000 valves, 4,500 pipes, and 5,000 sensors share one authoritative state."
@@ -74,33 +78,64 @@ evidence:
     - label: "Unreal camera latency"
       value: "109 ms"
       detail: "Glass-to-glass from the adapter applying a seam-vapour cue to the first changed frame in the browser tab, over a localhost WebRTC stream at 1280 by 720 and 30 fps, one viewer (budget 250 ms)."
-  scope: "The new process pages are a separate bounded implementation with source-linked properties, mass and energy accounting, targeted fault controls and real-service browser checks. They do not inherit the large-fleet performance result. Generated-scale evidence combines a deterministic offline capture from a fixed seed with a separately measured live real-time run; source commits and measured validation thresholds are recorded. The September 2026 program figures come from its exit-evidence records on a single Windows workstation and one Linux second device; each is a bounded current project claim, not a customer or facility result. In the retained scale capture, coordinated valve waves changed 24.3% of label-excluded fleet pixels versus a legacy 1.0% whole-percent comparator. A 5.29 MB full JSON state snapshot compared with a 6.8 KB representative warmed binary delta, about 779 times smaller, with static layout retained separately."
-  limits: "The new three-circuit plant uses a reduced-order, pure-fluid, two-phase equilibrium model over 1.01325 to 8 bar absolute. Interpolated NIST saturation data supports its property calculations; this is not plant calibration. Pure liquid methane is an LNG surrogate, not a composition-resolved LNG model. Dry-out, compressed all-liquid states, freezing, superheated vapor, detailed two-phase pipe flow and explosion consequences are outside this closure. Frost, fog, pool shape and fire appearance are qualitative: not a concentration, release-rate, dispersion or hazard-distance analysis. The native scene video is a recorded-state replay, not a live camera-latency measurement. Historical scale and 109 ms camera results belong to their earlier workloads and revisions. The practice workflow remains an engineering demonstration, not training, qualification or credit. This public page presents static media; it does not expose an interactive plant backend. Simulation-only, with no write-capable path to live plant, launch hardware or safety systems."
+  scope: "The new process pages are a separate bounded implementation with source-linked properties, mass and energy accounting, targeted fault controls and real-service browser checks. They do not inherit the large-fleet performance result. Generated-scale evidence combines a deterministic offline capture from a fixed seed with a separately measured live real-time run; source commits and measured validation thresholds are recorded. The September 2026 program figures come from its exit-evidence records on a single Windows workstation and one Linux second device; each is a bounded current project claim, not a customer or facility result. In the retained scale capture, coordinated valve waves changed 24.3% of label-excluded fleet pixels versus a legacy 1.0% whole-percent comparator. A 5.29 MB full JSON state snapshot compared with a 6.8 KB representative warmed binary delta, about 779 times smaller, with static layout retained separately. The yard films are Blender Cycles renders of static equipment geometry, made on a second Linux workstation and presented as qualitative visuals."
+  limits: "The new three-circuit plant uses a reduced-order, pure-fluid, two-phase equilibrium model over 1.01325 to 8 bar absolute. Interpolated NIST saturation data supports its property calculations; this is not plant calibration. Pure liquid methane is an LNG surrogate, not a composition-resolved LNG model. Dry-out, compressed all-liquid states, freezing, superheated vapor, detailed two-phase pipe flow and explosion consequences are outside this closure. Frost, fog, pool shape and fire appearance are qualitative: not a concentration, release-rate, dispersion or hazard-distance analysis. The native scene video is a recorded-state replay, not a live camera-latency measurement. Historical scale and 109 ms camera results belong to their earlier workloads and revisions. The practice workflow remains an engineering demonstration, not training, qualification or credit. This public page presents static media; it does not expose an interactive plant backend. Simulation-only, with no write-capable path to live plant, launch hardware or safety systems. The rendered yard is a synthetic illustration, not a process or plant design: no process state drives it, and live correlation between the panels and the yard is deferred. Its oxygen and hydrogen areas are visual only, because the current process model covers nitrogen, argon and methane. Qualitative visualization only; simulation-only, with no live-equipment writes."
 media:
   kind: "video"
-  src: "/media/cryo-flow-sim-stage1.mp4"
-  poster: "/media/cryo-flow-sim-stage1-1440.webp"
+  src: "/media/cryo-flow-sim-yard/yard-flythrough-1280.mp4"
+  poster: "/media/cryo-flow-sim-yard/yard-flythrough-poster-1440.webp"
   responsivePosterSources:
-    - src: "/media/cryo-flow-sim-stage1-640.webp"
+    - src: "/media/cryo-flow-sim-yard/yard-flythrough-poster-640.webp"
       width: 640
-    - src: "/media/cryo-flow-sim-stage1-960.webp"
+    - src: "/media/cryo-flow-sim-yard/yard-flythrough-poster-960.webp"
       width: 960
-    - src: "/media/cryo-flow-sim-stage1-1440.webp"
+    - src: "/media/cryo-flow-sim-yard/yard-flythrough-poster-1440.webp"
       width: 1440
-  width: 1920
-  height: 1080
-  alt: "Cryogenic flow simulation dashboard during a verified valve-transition scenario."
-  caption: "Deterministic Stage 1 capture at 1920 by 1080."
+  width: 1280
+  height: 720
+  alt: "Aerial flythrough of a synthetic five-area cryogenic storage yard with vertical and horizontal tanks, vaporizer banks, pump skids and pipe racks under midday sun."
+  caption: "Whole-yard flythrough, 75 seconds, rendered in Blender Cycles. Static geometry from the project's generated manifest; qualitative visualization, not a plant design."
   loop:
-    src: "/media/cryo-flow-sim-loop-960.mp4"
-    poster: "/media/cryo-flow-sim-loop-960.webp"
+    src: "/media/cryo-flow-sim-yard/yard-loop-960.mp4"
+    poster: "/media/cryo-flow-sim-yard/yard-loop-960.webp"
     width: 960
     height: 540
     durationSeconds: 10
-    sizeBytes: 222403
-    alt: "Cryogenic flow dashboard showing coordinated valve travel and changing telemetry."
-    description: "A ten-second silent loop: the overview transitions into coordinated valve movement, active transfer flow, and changing tank telemetry before returning to a stable frame."
+    sizeBytes: 645295
+    alt: "Ten-second aerial pass over the cryogenic storage yard."
+    description: "A ten-second silent loop cut from the whole-yard flythrough: the camera climbs from the gate over the storage areas' tank rows and vaporizer banks."
 evidenceMedia:
+  - kind: "video"
+    src: "/media/cryo-flow-sim-yard/yard-flythrough-1280.mp4"
+    poster: "/media/cryo-flow-sim-yard/yard-flythrough-poster-1280.webp"
+    responsivePosterSources:
+      - { src: "/media/cryo-flow-sim-yard/yard-flythrough-poster-640.webp", width: 640 }
+      - { src: "/media/cryo-flow-sim-yard/yard-flythrough-poster-1280.webp", width: 1280 }
+    width: 1280
+    height: 720
+    alt: "Seventy-five-second aerial flythrough from the gate across five fenced storage areas: oxygen, nitrogen, argon, methane with horizontal tanks in a dike, and hydrogen, ending on a high wide view."
+    caption: "Whole-yard flythrough (Blender Cycles, 1080p source, 75 seconds, silent). Five storage areas (oxygen, nitrogen, argon, methane and hydrogen) are laid out from the project's generated yard manifest. Every tank, valve, vaporizer, pump and pipe is repository-authored, equipment built for the nitrogen area is reused across the others, and every area pipe route is generated from the manifest. Why it matters: one manifest drives the layout, so the yard and the process model share tags and topology rather than being drawn twice. Static geometry, not driven by process state; a synthetic illustration, not a plant design. Qualitative visualization only. Simulation-only; no live-equipment writes."
+  - kind: "video"
+    src: "/media/cryo-flow-sim-yard/lin-area-film-1280.mp4"
+    poster: "/media/cryo-flow-sim-yard/lin-area-film-poster-1280.webp"
+    responsivePosterSources:
+      - { src: "/media/cryo-flow-sim-yard/lin-area-film-poster-640.webp", width: 640 }
+      - { src: "/media/cryo-flow-sim-yard/lin-area-film-poster-1280.webp", width: 1280 }
+    width: 1280
+    height: 720
+    alt: "Thirty-second camera move through the liquid-nitrogen storage area: vertical tanks, transfer headers on pipe supports and two finned ambient vaporizer banks on raised pads."
+    caption: "The nitrogen area, the first one completed and accepted by the owner on 7 December 2026 (Blender, 30 seconds, silent). Its tank, header, valve, vaporizer and pipe kits became the parts the other four areas reuse. Static geometry and qualitative appearance; not a process design. Simulation-only; no live-equipment writes."
+  - kind: "video"
+    src: "/media/cryo-flow-sim-stage1.mp4"
+    poster: "/media/cryo-flow-sim-stage1-1440.webp"
+    responsivePosterSources:
+      - { src: "/media/cryo-flow-sim-stage1-640.webp", width: 640 }
+      - { src: "/media/cryo-flow-sim-stage1-960.webp", width: 960 }
+      - { src: "/media/cryo-flow-sim-stage1-1440.webp", width: 1440 }
+    width: 1920
+    height: 1080
+    alt: "Cryogenic flow simulation dashboard during a verified valve-transition scenario."
+    caption: "Deterministic Stage 1 capture at 1920 by 1080."
   - kind: "video"
     src: "/media/cryo-flow-sim-process/process-live.mp4"
     poster: "/media/cryo-flow-sim-process/process-live-poster-1280.webp"
@@ -204,14 +239,15 @@ evidenceMedia:
     alt: "Wide view of the whole synthetic liquid-oxygen yard from a raised inspection camera: the tank, transfer line, vaporizer bank, bollards, signage and fence, with the vapour cloud from the seam leak spreading across the pad."
     caption: "The whole yard from the raised inspection camera while the seam leak is active (Unreal Engine 5.8.2, 1920 by 1080): tank, flanged transfer line, globe valve, ambient vaporizer bank, bollards, hazard sign and fence, all repository-authored, with the vapour cloud rolling away from the flange and along the pad. Why it matters: the fixed CCTV camera is one anchor's view; this frame shows the same cue in the context of the equipment around it, which is how an operator would judge where a cloud is heading. It illustrates where and when, never how much. These stills use Unreal(R) Engine. Unreal(R) is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal(R) Engine, Copyright 1998-2026, Epic Games, Inc. All rights reserved. Qualitative visualization only: a symbolic cue at a synthetic seam anchor, not a concentration, release-rate, dispersion or hazard-distance analysis. Simulation-only; no live-equipment writes."
 publicationStatus: "publish"
-redactionStatus: "approved"
+redactionStatus: "reviewed"
 redactionReview:
   guidePath: "docs/CONTENT_REDACTION_GUIDE.md"
   reviewer: "operator"
-  reviewedOn: "2026-09-20"
+  reviewedOn: "2026-12-09"
   checklistStatus: "complete"
-  openItems: []
-  notes: "The September 20 extension uses repository-authored synthetic equipment, real local-service browser captures and explicitly labeled native replay. Agent inspection found no private paths, hostnames, account identifiers or proprietary employer implementation in visible media or captions. Pure-fluid, saturation-domain, methane-surrogate and qualitative-effect limits are explicit. The current provider preview was inspected on desktop and mobile with both new videos playing."
+  openItems:
+    - "Owner final confirmation of the December 2026 yard refresh text and media (hero, flythrough, nitrogen-area film, lede, outcome, limits, lesson and social image) before merge."
+  notes: "December 9 yard refresh: the hero and two new evidence videos are Blender Cycles renders of repository-authored synthetic equipment. The film scene's 369 images are all packed and repository-generated (baked kit maps, nameplates, procedural dirt) under a procedural sky; no Unreal frames and no third-party imagery beyond CC0. Agent inspection found no private paths, hostnames or account identifiers in the new media, captions or manifest. The owner accepted the nitrogen-area film on 2026-12-07 and the 75-second flythrough on 2026-12-09; final page approval is still open. Earlier review: The September 20 extension uses repository-authored synthetic equipment, real local-service browser captures and explicitly labeled native replay. Agent inspection found no private paths, hostnames, account identifiers or proprietary employer implementation in visible media or captions. Pure-fluid, saturation-domain, methane-surrogate and qualitative-effect limits are explicit. The current provider preview was inspected on desktop and mobile with both new videos playing."
   checklist:
     secretsRemoved: "yes"
     hostnamesAndAccessPathsGeneralized: "yes"
@@ -239,9 +275,9 @@ approvalEvidence:
     notes: "The page returned HTTP 200; desktop and 390-pixel mobile inspection found no overflow or browser errors, and both new videos played. All 12 new media files matched their manifest SHA-256. Preview byte-range requests returned 200 for both new and retained media, so preview seeking is not claimed: the strict range/seek check remains a production release check. The existing custom-domain video returned 206. Local browser seek/resume tests and all Lighthouse thresholds passed; CryoSim scored 91 performance and 100 accessibility, best practices and SEO."
 seo:
   title: "Cryogenic Flow Simulation | Joe Poznanski"
-  description: "Concurrent nitrogen, argon and methane process pages, mass and energy accounting, cryogenic spill and flare visuals, and retained Rust simulation scale evidence."
+  description: "A rendered five-area cryogenic storage yard on a Rust simulation: concurrent nitrogen, argon and methane process pages, mass and energy accounting, and retained scale evidence."
   canonicalPath: "/work/cryo-flow-sim/"
-  ogImage: "/social/default.png"
+  ogImage: "/social/cryo-yard.png"
 ---
 
 ## Stage 1 showcase video

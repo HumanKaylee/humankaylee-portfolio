@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const loopSource = "/media/cryo-flow-sim-loop-960.mp4";
-const loopPoster = "/media/cryo-flow-sim-loop-960.webp";
+const loopSource = "/media/cryo-flow-sim-yard/yard-loop-960.mp4";
+const loopPoster = "/media/cryo-flow-sim-yard/yard-loop-960.webp";
 const loopDescription =
-	"A ten-second silent loop: the overview transitions into coordinated valve movement, active transfer flow, and changing tank telemetry before returning to a stable frame.";
+	"A ten-second silent loop cut from the whole-yard flythrough: the camera climbs from the gate over the storage areas' tank rows and vaporizer banks.";
 
 test.describe("Cryogenic Flow motion loop @motion-loop", () => {
 	test("starts in view, pauses offscreen and while hidden, and honors user pause", async ({
